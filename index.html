@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ElseBranch · Technology that leaves room for people</title>
-<meta name="description" content="ElseBranch is an independent New York studio building Scorch, HardBeet, Aurora, Offramp Sleep, and Magpie Picks—technology that leaves room for people.">
+<meta name="description" content="ElseBranch is an independent New York software studio. Get HardBeet for iPhone and Android, request Catchfire beta access, and explore our work in progress.">
 <link rel="canonical" href="https://elsebranch.com/">
 <meta property="og:title" content="ElseBranch · The Human Measure">
 <meta property="og:description" content="Technology that leaves room for people. Five products from an independent New York studio.">
@@ -44,7 +44,7 @@
     --ink-faint: #626D73;
     --line: rgba(17, 24, 32, 0.17);
     --line-strong: rgba(17, 24, 32, 0.34);
-    --scorch: #EE5626;
+    --catchfire: #EE5626;
     --hardbeet: #BD264D;
     --aurora: #329C81;
     --studio-copper: #9C553D;
@@ -300,6 +300,7 @@
 
   .hero-lede {
     max-width: 710px;
+    text-wrap: pretty;
     margin-top: 42px;
     color: var(--ink-soft);
     font-size: clamp(18px, 2vw, 23px);
@@ -308,24 +309,29 @@
 
   .hero-lede strong { color: var(--ink); font-weight: 650; }
 
-  .promise-line {
+  .hero-lede a {
+    color: var(--ink);
+    text-underline-offset: 0.15em;
+    text-decoration-color: var(--hardbeet);
+  }
+
+  .product-index {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin-top: 70px;
+    margin-top: 60px;
     border-top: 1px solid var(--line);
   }
 
-  .promise-line span {
+  .product-index a {
     position: relative;
-    padding: 17px 12px 0 16px;
+    padding: 17px 8px 12px 0;
     color: var(--ink-soft);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-decoration: none;
   }
 
-  .promise-line span::before {
+  .product-index a::before {
     content: "";
     position: absolute;
     top: -2px;
@@ -333,13 +339,17 @@
     width: 36%;
     height: 3px;
     background: var(--signal);
+    transition: width 0.25s var(--ease);
   }
 
-  .promise-line span:nth-child(1) { --signal: var(--scorch); }
-  .promise-line span:nth-child(2) { --signal: var(--hardbeet); }
-  .promise-line span:nth-child(3) { --signal: var(--aurora); }
-  .promise-line span:nth-child(4) { --signal: var(--offramp); }
-  .promise-line span:nth-child(5) { --signal: var(--magpie); }
+  .product-index a:is(:hover, :focus-visible) { color: var(--ink); }
+  .product-index a:is(:hover, :focus-visible)::before { width: 84%; }
+
+  .product-index a[href="#hardbeet"] { --signal: var(--hardbeet); }
+  .product-index a[href="#catchfire"] { --signal: var(--catchfire); }
+  .product-index a[href="#offramp"] { --signal: var(--offramp); }
+  .product-index a[href="#aurora"] { --signal: var(--aurora); }
+  .product-index a[href="#magpie"] { --signal: var(--magpie); }
 
   .section {
     padding: clamp(88px, 11vw, 136px) 0;
@@ -372,47 +382,35 @@
     line-height: 1;
   }
 
-  .project-list { border-bottom: 1px solid var(--line); }
+  #work-title { text-wrap: balance; }
+
+  .project-list + .project-list { margin-top: 48px; }
+
+  .project-list h3 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-strong);
+    font: italic 450 clamp(24px, 2.4vw, 32px)/1.2 var(--serif);
+    letter-spacing: -0.025em;
+  }
 
   .project {
     --project: var(--ink);
     --wash: rgba(17, 24, 32, 0.035);
     position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: 70px minmax(0, 1fr) 190px;
     gap: 36px;
     min-height: 330px;
     padding: 42px 24px 42px 0;
-    overflow: hidden;
-    border-top: 1px solid var(--line);
-    text-decoration: none;
-    transition: background-color 0.35s var(--ease), padding 0.35s var(--ease);
+    scroll-margin-top: 24px;
+    transition: background-color 0.35s var(--ease);
   }
 
-  .project::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 4px;
-    background: var(--project);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.4s var(--ease);
-  }
+  .project + .project { border-top: 1px solid var(--line); }
+  .project:has(a):is(:hover, :focus-within) { background: var(--wash); }
 
-  a.project:hover,
-  a.project:focus-visible {
-    padding-right: 32px;
-    padding-left: 24px;
-    background: var(--wash);
-  }
-
-  a.project:hover::before,
-  a.project:focus-visible::before { transform: scaleY(1); }
-
-  .project--scorch { --project: var(--scorch); --wash: rgba(238, 86, 38, 0.07); }
+  .project--catchfire { --project: var(--catchfire); --wash: rgba(238, 86, 38, 0.07); }
   .project--hardbeet { --project: var(--hardbeet); --wash: rgba(189, 38, 77, 0.07); }
   .project--aurora { --project: var(--aurora); --wash: rgba(50, 156, 129, 0.08); }
   .project--offramp { --project: var(--offramp); --wash: rgba(242, 118, 77, 0.08); }
@@ -434,7 +432,7 @@
     gap: 14px 24px;
   }
 
-  .project h3 {
+  .project h4 {
     font-size: clamp(34px, 4.2vw, 54px);
     font-weight: 600;
     letter-spacing: -0.045em;
@@ -446,9 +444,9 @@
     align-items: center;
     gap: 8px;
     color: var(--ink-soft);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.11em;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.055em;
     text-transform: uppercase;
   }
 
@@ -472,7 +470,7 @@
   .project-frame dt {
     margin-bottom: 10px;
     color: var(--ink);
-    font-size: 10px;
+    font-size: 0.75rem;
     font-weight: 750;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -488,29 +486,47 @@
     background: var(--project);
   }
 
-  .project-frame dd { color: var(--ink-soft); font-size: 14px; }
+  .project-frame dd { color: var(--ink-soft); }
 
-  .project-visit {
-    display: inline-flex;
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-top: 32px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+    gap: 8px 12px;
+    margin-top: 24px;
   }
 
-  .project-visit--quiet { color: var(--ink-soft); }
-
-  .project-visit span {
-    color: var(--project);
-    font-size: 18px;
-    transition: transform 0.25s var(--ease);
+  .project-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-underline-offset: 0.28em;
   }
 
-  .project:hover .project-visit span,
-  .project:focus-visible .project-visit span { transform: translate(3px, -3px); }
+  .project-links a:not(.project-visit) {
+    position: relative;
+    z-index: 2;
+    padding: 8px 18px;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--surface);
+    text-decoration: none;
+  }
+
+  .project-links a:not(.project-visit):hover { background: #343E47; }
+  .project-links a + .project-visit { padding: 0 6px; }
+  .project-visit { text-decoration-color: var(--project); }
+  .project-visit:hover { text-decoration-thickness: 2px; }
+
+  /* Keep the product row clickable, with the store and beta links above it. */
+  .project-visit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
   .project-diagram {
     align-self: center;
@@ -560,7 +576,7 @@
   .lane:nth-child(3) { --runner-start: 47%; --runner-end: 82%; }
 
   .project:hover .lane::before,
-  .project:focus-visible .lane::before { left: var(--runner-end); }
+  .project:focus-within .lane::before { left: var(--runner-end); }
 
   .pulse {
     position: relative;
@@ -599,7 +615,7 @@
   .pulse-ring:nth-child(4) { --ring-size: 152px; --ring-opacity: 0.18; }
 
   .project:hover .pulse-ring,
-  .project:focus-visible .pulse-ring { transform: translate(-50%, -50%) scale(1.08); opacity: 0.8; }
+  .project:focus-within .pulse-ring { transform: translate(-50%, -50%) scale(1.08); opacity: 0.8; }
 
   .route {
     position: relative;
@@ -645,10 +661,10 @@
   }
 
   .project:hover .route-arc,
-  .project:focus-visible .route-arc { transform: rotate(29deg); }
+  .project:focus-within .route-arc { transform: rotate(29deg); }
 
   .project:hover .route-needle,
-  .project:focus-visible .route-needle { transform: rotate(-18deg); }
+  .project:focus-within .route-needle { transform: rotate(-18deg); }
 
   .fork {
     position: relative;
@@ -697,7 +713,7 @@
   }
 
   .project:hover .fork-exit,
-  .project:focus-visible .fork-exit { transform: rotate(38deg); }
+  .project:focus-within .fork-exit { transform: rotate(38deg); }
 
   .deck {
     position: relative;
@@ -729,13 +745,13 @@
   .deck-card:nth-child(5) { --card-angle: 24deg; }
 
   .project:hover .deck-card:nth-child(1),
-  .project:focus-visible .deck-card:nth-child(1) { transform: rotate(-31deg); }
+  .project:focus-within .deck-card:nth-child(1) { transform: rotate(-31deg); }
   .project:hover .deck-card:nth-child(2),
-  .project:focus-visible .deck-card:nth-child(2) { transform: rotate(-16deg); }
+  .project:focus-within .deck-card:nth-child(2) { transform: rotate(-16deg); }
   .project:hover .deck-card:nth-child(4),
-  .project:focus-visible .deck-card:nth-child(4) { transform: rotate(16deg); }
+  .project:focus-within .deck-card:nth-child(4) { transform: rotate(16deg); }
   .project:hover .deck-card:nth-child(5),
-  .project:focus-visible .deck-card:nth-child(5) { transform: rotate(31deg); }
+  .project:focus-within .deck-card:nth-child(5) { transform: rotate(31deg); }
 
   .note-grid {
     display: grid;
@@ -752,6 +768,8 @@
     letter-spacing: -0.025em;
     line-height: 1.45;
   }
+
+  .note-copy + .note-copy { margin-top: 1em; }
 
   .note-copy em {
     font-family: var(--serif);
@@ -794,7 +812,7 @@
 
   .contact::before {
     top: 52px;
-    background: linear-gradient(90deg, transparent, var(--scorch));
+    background: linear-gradient(90deg, transparent, var(--catchfire));
     transform: rotate(-18deg);
   }
 
@@ -885,6 +903,7 @@
     .measure-list { margin-top: 0; align-self: end; }
 
     .section-heading { margin-bottom: 44px; }
+    .project-diagram.pulse { height: 156px; }
 
     .project {
       grid-template-columns: 50px minmax(0, 1fr);
@@ -895,8 +914,9 @@
     .project-diagram {
       grid-column: 2;
       width: 100%;
-      max-width: 260px;
-      height: 122px;
+      max-width: 180px;
+      height: 136px;
+      justify-self: center;
       margin-top: 8px;
     }
   }
@@ -909,15 +929,16 @@
     .site-nav { gap: 16px; }
     .site-nav a:nth-child(2) { display: none; }
 
-    .hero { padding: 58px 0 72px; }
+    .hero { padding: 54px 0 52px; gap: 36px; }
 
-    .manifesto { grid-template-columns: 1fr; gap: 24px; }
+    .manifesto { grid-template-columns: 1fr; gap: 24px; padding: 0; border-bottom: 0; }
+    .hero-main { grid-row: 1; }
     .measure-list { grid-template-columns: 1fr 1fr; }
 
     h1 { font-size: clamp(46px, 14vw, 66px); }
     .hero-lede { margin-top: 34px; font-size: 18px; }
-    .promise-line { grid-template-columns: 1fr; gap: 16px; margin-top: 48px; border-top: 0; }
-    .promise-line span { padding: 12px 0 0 14px; border-top: 1px solid var(--line); }
+    .product-index { grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 38px; border-top: 0; }
+    .product-index a { padding: 12px 0; border-top: 1px solid var(--line); }
 
     .section { padding: 78px 0; }
 
@@ -927,12 +948,12 @@
       padding: 32px 0;
     }
 
-    .project:hover,
-    .project:focus-visible { padding: 32px 16px; }
-
-    .project-index { padding-top: 0; }
+    #work { padding: 52px 0; }
+    .section-heading { gap: 22px; }
+    .project-list + .project-list { margin-top: 32px; }
+    .project-links a + .project-visit { padding: 0; }
     .project-frame { grid-template-columns: 1fr; gap: 20px; margin-top: 32px; }
-    .project-diagram { grid-column: 1; height: 112px; }
+    .project-diagram { grid-column: 1; }
 
     .note-copy { font-size: 20px; }
     .signature { display: grid; }
@@ -975,8 +996,8 @@
       <div>
         <p class="eyebrow">The human measure</p>
         <p class="manifesto-copy">
-          <strong>Different products, one test: does the technology help people act without taking the human part away?</strong>
-          Fairer terms. Deliberate signals. Choices people can understand. Room to imagine.
+          <strong>How much should an app do for you?</strong>
+          We build around choices you can see, understand, and change.
         </p>
       </div>
       <ul class="measure-list" aria-label="Studio principles">
@@ -988,146 +1009,163 @@
     </aside>
 
     <div class="hero-main">
-      <p class="hero-meta">Independent studio · New York · 2026</p>
+      <p class="hero-meta">Independent studio · New York</p>
       <h1 id="hero-title">Technology that leaves room <span class="human-word">for people.</span></h1>
-      <p class="hero-lede"><strong>ElseBranch</strong> is an independent New York studio building a small portfolio around fair starts, quiet care, clearer choices, quieter nights, and finite discovery.</p>
-      <div class="promise-line" aria-label="ElseBranch product themes">
-        <span>Fair starts</span>
-        <span>Quiet care</span>
-        <span>Clearer choices</span>
-        <span>Quieter nights</span>
-        <span>Finite discovery</span>
-      </div>
+      <p class="hero-lede"><strong>ElseBranch</strong> builds and publishes apps in New York. <a href="#hardbeet">HardBeet</a>, our daily check-in app, is out now for iPhone and Android.</p>
+      <nav class="product-index" aria-label="Our apps">
+        <a href="#hardbeet">HardBeet</a>
+        <a href="#catchfire">Catchfire</a>
+        <a href="#offramp">Offramp Sleep</a>
+        <a href="#aurora">Aurora</a>
+        <a href="#magpie">Magpie Picks</a>
+      </nav>
     </div>
   </section>
 
   <section class="section" id="work" aria-labelledby="work-title">
     <header class="section-heading">
-      <p class="section-kicker"><span>01</span> / Current systems</p>
+      <p class="section-kicker"><span>01</span> / Our apps</p>
       <h2 id="work-title">Five products. One measure.</h2>
     </header>
 
-    <div class="project-list">
-      <a class="project project--scorch" href="https://scorchapp.xyz/" aria-label="Visit Scorch, free iPhone pilot">
-        <span class="project-index">01—A</span>
+    <section class="project-list" aria-labelledby="available-title">
+      <h3 id="available-title">Available now</h3>
+      <article class="project project--hardbeet" id="hardbeet" aria-labelledby="hardbeet-title">
+        <span class="project-index" aria-hidden="true">01—A</span>
         <div class="project-copy">
           <div class="project-name-row">
-            <h3>Scorch</h3>
-            <span class="status">Free iPhone pilot</span>
+            <h4 id="hardbeet-title">HardBeet</h4>
+            <span class="status">iPhone &amp; Android</span>
           </div>
           <dl class="project-frame">
             <div>
-              <dt>Tension</dt>
-              <dd>Different paces shouldn’t turn a shared run into separate races.</dd>
+              <dt>The question</dt>
+              <dd>How do you know when to call without asking someone to share their location?</dd>
             </div>
             <div>
-              <dt>Promise</dt>
-              <dd>Scorch uses your recent 5K to stagger starts on the same mapped route. Challenge a friend, follow the chase live, and line up a rematch—or keep a Solo Run private and chase your route best.</dd>
+              <dt>How it works</dt>
+              <dd>Agree on a daily check-in with someone you trust. Either of you can pause sharing. If a check-in is late, one person can let the others know they plan to reach out.</dd>
             </div>
           </dl>
-          <span class="project-visit">Visit Scorch <span aria-hidden="true">↗</span></span>
-        </div>
-        <div class="project-diagram lanes" aria-hidden="true">
-          <span class="lane"></span><span class="lane"></span><span class="lane"></span>
-        </div>
-      </a>
-
-      <a class="project project--hardbeet" href="https://gethardbeet.com/" aria-label="Visit HardBeet, preparing for release">
-        <span class="project-index">01—B</span>
-        <div class="project-copy">
-          <div class="project-name-row">
-            <h3>HardBeet</h3>
-            <span class="status">Preparing for release</span>
+          <div class="project-links">
+            <a href="https://apps.apple.com/app/id6790265422" aria-label="Download HardBeet on the App Store">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=app.hardbeet.mobile" aria-label="Get HardBeet on Google Play">Google Play</a>
+            <a href="https://gethardbeet.com/" class="project-visit">Visit HardBeet</a>
           </div>
-          <dl class="project-frame">
-            <div>
-              <dt>Tension</dt>
-              <dd>Knowing when to reach out should not mean watching someone.</dd>
-            </div>
-            <div>
-              <dt>Promise</dt>
-              <dd>HardBeet turns daily check-ins into clear, one-way or mutual agreements. Approved people can coordinate with temporary, anonymous reach-out plans—without device-location tracking.</dd>
-            </div>
-          </dl>
-          <span class="project-visit">Visit HardBeet <span aria-hidden="true">↗</span></span>
         </div>
         <div class="project-diagram pulse" aria-hidden="true">
           <span class="pulse-core"></span><span class="pulse-ring"></span><span class="pulse-ring"></span><span class="pulse-ring"></span>
         </div>
-      </a>
+      </article>
+    </section>
 
-      <a class="project project--aurora" href="https://auroracruising.com" aria-label="Visit Aurora, working proof of concept">
-        <span class="project-index">01—C</span>
+    <section class="project-list" aria-labelledby="beta-title">
+      <h3 id="beta-title">In beta</h3>
+      <article class="project project--catchfire" id="catchfire" aria-labelledby="catchfire-title">
+        <span class="project-index" aria-hidden="true">01—B</span>
         <div class="project-copy">
           <div class="project-name-row">
-            <h3>Aurora</h3>
-            <span class="status">Working POC</span>
+            <h4 id="catchfire-title">Catchfire</h4>
+            <span class="status">Free beta · iPhone &amp; Android</span>
           </div>
           <dl class="project-frame">
             <div>
-              <dt>Tension</dt>
-              <dd>A cruise can look right on price while being wrong for the people taking it.</dd>
+              <dt>The question</dt>
+              <dd>How do you keep a race close when you and your friends run at different speeds?</dd>
             </div>
             <div>
-              <dt>Promise</dt>
-              <dd>Aurora turns route, ship, cabin, party, and price preferences into explained fit, alternatives, and target-price watches.</dd>
+              <dt>How it works</dt>
+              <dd>Run solo, chase your best time, or organize a race. Start together, or use recent 5K times to give slower runners a head start on the same course.</dd>
             </div>
           </dl>
-          <span class="project-visit">Visit Aurora <span aria-hidden="true">↗</span></span>
+          <div class="project-links">
+            <a href="https://catchfire.run/#beta" aria-label="Request a beta invite for Catchfire">Request a beta invite</a>
+            <a href="https://catchfire.run/" class="project-visit">Visit Catchfire</a>
+          </div>
         </div>
-        <div class="project-diagram route" aria-hidden="true">
-          <span class="route-arc"></span><span class="route-dot route-dot--start"></span><span class="route-dot route-dot--end"></span><span class="route-needle"></span>
+        <div class="project-diagram lanes" aria-hidden="true">
+          <span class="lane"></span><span class="lane"></span><span class="lane"></span>
         </div>
-      </a>
+      </article>
+    </section>
 
-      <a class="project project--offramp" href="https://offramp-sleep.iserican.chatgpt.site/" aria-label="Visit Offramp Sleep, private iPhone beta">
-        <span class="project-index">01—D</span>
+    <section class="project-list" aria-labelledby="studio-title">
+      <h3 id="studio-title">In the studio</h3>
+      <article class="project project--offramp" id="offramp" aria-labelledby="offramp-title">
+        <span class="project-index" aria-hidden="true">01—C</span>
         <div class="project-copy">
           <div class="project-name-row">
-            <h3 id="offramp-title">Offramp Sleep</h3>
-            <span class="status">Private iPhone beta</span>
+            <h4 id="offramp-title">Offramp Sleep</h4>
+            <span class="status">In development</span>
           </div>
           <dl class="project-frame">
             <div>
-              <dt>Tension</dt>
-              <dd>When you’re awake again or caught in nighttime scrolling, a phone can offer more stimulation when you need less.</dd>
+              <dt>The question</dt>
+              <dd>What if the last thing you did on your phone made it easier to put down?</dd>
             </div>
             <div>
-              <dt>Promise</dt>
-              <dd>Offramp Sleep offers quiet, self-paced steps for bedtime or waking in the night, plus a Tomorrow Box for thoughts to revisit in daylight. You choose when to finish.</dd>
+              <dt>How it works</dt>
+              <dd>Pick a quiet activity when you’re still scrolling at bedtime or awake again at night. Save a thought in the Tomorrow Box to revisit in daylight. You decide when to stop.</dd>
             </div>
           </dl>
-          <span class="project-visit">Visit Offramp Sleep <span aria-hidden="true">↗</span></span>
+          <div class="project-links">
+            <a href="https://offramp-sleep.iserican.chatgpt.site/" class="project-visit">Visit Offramp Sleep</a>
+          </div>
         </div>
         <div class="project-diagram fork" aria-hidden="true">
           <span class="fork-trunk"></span><span class="fork-main"></span><span class="fork-exit"></span>
         </div>
-      </a>
+      </article>
 
-      <article class="project project--magpie" aria-labelledby="magpie-title">
-        <span class="project-index">01—E</span>
+      <article class="project project--aurora" id="aurora" aria-labelledby="aurora-title">
+        <span class="project-index" aria-hidden="true">01—D</span>
         <div class="project-copy">
           <div class="project-name-row">
-            <h3 id="magpie-title">Magpie Picks</h3>
-            <span class="status">Concept prototype</span>
+            <h4 id="aurora-title">Aurora</h4>
+            <span class="status">Demo fares only</span>
           </div>
           <dl class="project-frame">
             <div>
-              <dt>Tension</dt>
-              <dd>Useful independent apps can be hard to find in ranked, open-ended discovery.</dd>
+              <dt>The question</dt>
+              <dd>Is that cruise still a good deal once you choose a cabin and add everyone traveling?</dd>
             </div>
             <div>
-              <dt>Promise</dt>
-              <dd>Magpie Picks explores a finite editorial deck: ten picks, then it ends.</dd>
+              <dt>How it works</dt>
+              <dd>Compare sailings for your group by route, ship, cabin, and total price. Aurora’s beta uses sample fares to show you when a sailing meets your budget.</dd>
             </div>
           </dl>
-          <span class="project-visit project-visit--quiet">Private concept</span>
+          <div class="project-links">
+            <a href="https://auroracruising.com/" class="project-visit">Visit Aurora</a>
+          </div>
+        </div>
+        <div class="project-diagram route" aria-hidden="true">
+          <span class="route-arc"></span><span class="route-dot route-dot--start"></span><span class="route-dot route-dot--end"></span><span class="route-needle"></span>
+        </div>
+      </article>
+
+      <article class="project project--magpie" id="magpie" aria-labelledby="magpie-title">
+        <span class="project-index" aria-hidden="true">01—E</span>
+        <div class="project-copy">
+          <div class="project-name-row">
+            <h4 id="magpie-title">Magpie Picks</h4>
+            <span class="status">Private prototype</span>
+          </div>
+          <dl class="project-frame">
+            <div>
+              <dt>The question</dt>
+              <dd>Can you find an independent app you’ll love without scrolling through rankings?</dd>
+            </div>
+            <div>
+              <dt>The idea</dt>
+              <dd>Each edition would feature ten independent apps, with a short note on why we picked each one. When you reach the last card, you’re done.</dd>
+            </div>
+          </dl>
         </div>
         <div class="project-diagram deck" aria-hidden="true">
           <span class="deck-card"></span><span class="deck-card"></span><span class="deck-card"></span><span class="deck-card"></span><span class="deck-card"></span>
         </div>
       </article>
-    </div>
+    </section>
   </section>
 
   <section class="section" id="note" aria-labelledby="note-title">
@@ -1137,8 +1175,9 @@
       </div>
       <div>
         <h2 class="sr-only" id="note-title">A note from ElseBranch, New York</h2>
-        <p class="note-copy">A race can make room for different paces and give friends a reason to line up again. People can agree when to check in and when to reach out, without watching one another. Travel choices can be explained. A late-night tool can offer a small next step, save a thought for tomorrow, and let you decide when you’re done. Discovery can stop. From a distance, these are separate categories. Up close, each is a decision about how much a system should take over. We choose the other branch: enough structure to help, enough restraint to leave <em>agency, dignity, and imagination</em> intact. We build from New York, keeping the studio small enough to stay close to the details and honest about what each product is ready to promise.</p>
-        <p class="signature"><span>ElseBranch Studio</span><span>New York</span><span>Summer 2026</span></p>
+        <p class="note-copy">We left the map out of HardBeet. You can check in with someone you love and keep your location to yourself. In Catchfire, a map gives friends a course to share, even when they run at different speeds.</p>
+        <p class="note-copy">Since releasing HardBeet for iPhone and Android, we’ve kept coming back to one question. <em>What do people need to share, and what should stay theirs?</em></p>
+        <p class="signature"><span>ElseBranch Studio</span><span>New York</span><span>December 2026</span></p>
       </div>
     </div>
   </section>
@@ -1156,7 +1195,7 @@
 
 <footer class="site-footer shell">
   <span class="footer-brand"><img class="brand-mark" src="assets/elsebranch-mark-cut-plane.png?v=elsebranch-6" width="28" height="28" alt="" aria-hidden="true"><span>ElseBranch · New York</span></span>
-  <span>Scorch · HardBeet · Aurora · Offramp Sleep · Magpie Picks · © 2026 ElseBranch Inc.</span>
+  <span>HardBeet · Catchfire · Offramp Sleep · Aurora · Magpie Picks · © 2026 ElseBranch Inc.</span>
 </footer>
 
 </body>
